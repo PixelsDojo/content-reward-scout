@@ -10,8 +10,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 PROFILE_DIR = Path(os.getenv("PROFILE_DIR", "/data/browser-profile"))
 BASE_URL = "https://contentrewards.com"
 
@@ -24,24 +23,19 @@ BUCKETS = [
     {"name": "Kim Constable", "keywords": ["kim constable", "kimconstable"]},
 ]
 
-def send_telegram(text: str, parse_mode: str = "Markdown"):
-    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
-        print("Telegram not configured — printing instead:")
+def send_alert(text: str):
+    """Post a message to Discord through a channel webhook (free, no bot needed)."""
+    if not DISCORD_WEBHOOK_URL:
+        print("Discord not configured, printing instead:")
         print(text)
         return
-    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": TELEGRAM_CHAT_ID,
-        "text": text[:4000],  # Telegram limit
-        "parse_mode": parse_mode,
-        "disable_web_page_preview": True,
-    }
-    try:
-        r = requests.post(url, json=payload, timeout=15)
-        if not r.ok:
-            print("Telegram error:", r.text)
-    except Exception as e:
-        print("Telegram send failed:", e)
+    for i in range(0, len(text), 1900):  # Discord limit is 2000 chars per message
+        try:
+            r = requests.post(DISCORD_WEBHOOK_URL, json={"content": text[i:i+1900]}, timeout=15)
+            if not r.ok:
+                print("Discord error:", r.status_code, r.text)
+        except Exception as e:
+            print("Discord send failed:", e)
 
 async def extract_campaigns(page):
     """Best-effort extraction from Discover and joined campaigns. Adjust selectors if the site changes."""
@@ -134,7 +128,7 @@ async def main():
             results.append(c)
 
     if not results:
-        send_telegram(f"*Content Rewards Scout* — {now}\n\nNo matching campaigns found in this run.\n(Login may still be needed — check Railway logs.)")
+        send_alert(f"*Content Rewards Scout* — {now}\n\nNo matching campaigns found in this run.\n(Login may still be needed — check Railway logs.)")
         print("No matches.")
         return
 
@@ -142,7 +136,7 @@ async def main():
     summary = f"*Content Rewards Scout* — {now}\n\nFound *{len(results)}* matching campaign(s):\n"
     for c in results:
         summary += f"• {c['title'][:80]} → {', '.join(c['matched_buckets'])}\n"
-    send_telegram(summary)
+    send_alert(summary)
 
     for c in results:
         msg = (
@@ -152,7 +146,7 @@ async def main():
             f"URL: {c['url']}\n\n"
             f"_Open the URL while logged in to grab the full brief and asset links._"
         )
-        send_telegram(msg)
+        send_alert(msg)
 
     # Also write a JSON file for debugging / phone Hermes later
     out = Path("/data/last-scout.json")

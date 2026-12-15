@@ -13,8 +13,7 @@ Small always-on (or cron) service that stays logged into Content Rewards, scans 
 1. Create a new Railway project from this folder (or push to GitHub and deploy from repo).
 2. Attach a **Volume** and mount it at `/data`.
 3. Set environment variables:
-   - `TELEGRAM_BOT_TOKEN` — from @BotFather
-   - `TELEGRAM_CHAT_ID` — your personal chat ID (or a group)
+   - `DISCORD_WEBHOOK_URL`: in Discord, channel settings > Integrations > Webhooks > New Webhook > Copy Webhook URL
 4. Deploy. First run will have an empty profile.
 5. One-time login: use Railway shell / console to open the browser context, or inject cookies into the volume. After that the profile persists.
 
@@ -28,7 +27,6 @@ Small always-on (or cron) service that stays logged into Content Rewards, scans 
 
 ## Local test (optional)
 ```bash
-export TELEGRAM_BOT_TOKEN=...
-export TELEGRAM_CHAT_ID=...
+export DISCORD_WEBHOOK_URL=...
 python scout.py
 ```
