@@ -1,12 +1,12 @@
 # Content Rewards Scout (Railway)
 
-Small always-on (or cron) service that stays logged into Content Rewards, scans for campaigns matching your five buckets, and sends the matches to Telegram.
+Small always-on (or cron) service that stays logged into Content Rewards, scans for campaigns matching your five buckets, and sends the matches to Discord.
 
 ## What it does
 - Opens contentrewards.com with a persistent browser profile (login cookies survive restarts).
 - Scans the Discover board + dashboard/joined area.
 - Matches titles/text against: Side Eye Gaming, Lizzyland, Toy Box, Boxabl, Kim Constable.
-- Sends a Telegram message per match (title, buckets, URL).
+- Sends a Discord message per match (title, buckets, URL).
 - Writes `/data/last-scout.json` for debugging.
 
 ## Railway setup
@@ -23,7 +23,7 @@ Small always-on (or cron) service that stays logged into Content Rewards, scans 
 ## Notes
 - Selectors are best-effort. If the site layout changes, update the `query_selector_all` lines in `scout.py`.
 - The first version sends the campaign URL. Full brief extraction can be added once the login works and you see the real page structure.
-- Phone Hermes can later watch the Telegram messages or the JSON file.
+- Phone Hermes can later watch the Discord messages or the JSON file.
 
 ## Local test (optional)
 ```bash
