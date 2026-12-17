@@ -5,5 +5,5 @@ dockerfilePath = "Dockerfile"
 [deploy]
 # Run a few times a day. Adjust as needed. Free plan may sleep; Hobby is more reliable for cron.
 cronSchedule = "0 6,12,18 * * *"
-startCommand = "python scout.py"
+startCommand = "bash start.sh"
 restartPolicyType = "NEVER"
