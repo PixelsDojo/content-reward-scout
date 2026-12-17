@@ -42,7 +42,15 @@ BUCKETS = {
                         r"counter[- ]strike", r"\bcs2\b", r"rocket league", r"\bfifa\b", r"ea sports fc",
                         r"overwatch", r"genshin", r"pokemon", r"twitch streamer", r"\besports?\b", r"marvel rivals"],
     "Lizzyland": [r"motivation(al)?", r"holistic", r"wellness", r"mindset", r"self[- ]improvement", r"spiritual",
-                  r"meditation", r"manifest(ing|ation)?", r"\bbliss\b"],
+                  r"meditation", r"manifest(ing|ation)?", r"\bbliss\b",
+                  r"success", r"entrepreneur(s|ship)?", r"productivity",
+                  r"organi[sz]ation(al)?", r"organi[sz](e|es|ed|ing)", r"declutter(ing)?", r"tidying"],
+    "Beauty & Health": [r"health", r"healthy", r"fitness", r"\bbeauty\b", r"skin ?care", r"make[- ]?up",
+                        r"cosmetics?", r"\badhd\b", r"neurodiver(gent|sity|se)", r"\bautis(m|tic)\b"],
+    "Travel": [r"\btravel(s|ing|ling|er|ers)?\b", r"\btrips?\b", r"vacation", r"backpacking"],
+    "Trading": [r"\btrading\b", r"\btraders?\b", r"invest(ing|ment|ments|or|ors)?\b", r"crypto", r"forex",
+                r"stock market", r"\bstocks\b"],
+    "Hopecore": [r"hope ?core"],
     "Toy Box": [r"toy box", r"\btoys?\b", r"\bzuru\b", r"my mini", r"\bmini\b", r"mini brands", r"\bkids\b", r"children", r"\bdolls?\b"],
     "Boxabl": [r"boxabl"],
     "Kim Constable": [r"kim constable", r"kimconstable"],
@@ -299,6 +307,61 @@ def gdoc_text(url):
     return None
 
 
+# ---------- skip list (data/skip.json on the data branch) ----------
+def load_skip():
+    if GH_TOKEN:
+        text, _ = gh_get("data/skip.json")
+        if text is not None:
+            try:
+                data = json.loads(text)
+                (STATE_DIR / "skip.json").write_text(json.dumps(data, indent=2))
+                return data
+            except Exception:
+                pass
+    return load_json(STATE_DIR / "skip.json", {"skip": []})
+
+
+def is_skipped(c, skip):
+    url = (c.get("url") or "").lower().rstrip("/")
+    cid = url.rsplit("/", 1)[-1] if url else ""
+    name = (c.get("name") or "").lower().strip()
+    for e in skip.get("skip", []):
+        if isinstance(e, str):
+            e = {"url": e} if ("http" in e or re.fullmatch(r"[0-9a-f-]{20,}", e.lower())) else {"name": e}
+        eu = (e.get("url") or "").lower().rstrip("/")
+        eid = (e.get("id") or "").lower()
+        en = (e.get("name") or "").lower().strip()
+        if eu and url and (eu == url or (cid and eu.rsplit("/", 1)[-1] == cid)):
+            return True
+        if eid and cid and eid == cid:
+            return True
+        if en and name and en == name:
+            return True
+    return False
+
+
+def skip_add(query):
+    """Append one campaign (name or url) to data/skip.json."""
+    today = load_json(STATE_DIR / "today.json", {"campaigns": []})
+    url, name = "", query.strip()
+    if query.startswith("http"):
+        url, name = query.split("?")[0].rstrip("/"), ""
+    q = query.lower().strip()
+    for c in today.get("campaigns", []):
+        if (url and c.get("url", "").rstrip("/") == url) or (not url and q and q in c.get("name", "").lower()):
+            url, name = c.get("url", "") or url, c.get("name", "")
+            break
+    skip = load_skip()
+    entry = {"url": url, "name": name, "added": now_utc()}
+    for e in skip.get("skip", []):
+        if isinstance(e, dict) and ((url and e.get("url") == url) or (not url and e.get("name", "").lower() == name.lower())):
+            return {"skip": "already listed", "entry": entry, "count": len(skip["skip"])}
+    skip.setdefault("skip", []).append(entry)
+    (STATE_DIR / "skip.json").write_text(json.dumps(skip, indent=2))
+    ok = gh_put("data/skip.json", json.dumps(skip, indent=2), "scout: skip " + (name or url))
+    return {"skipped": entry, "count": len(skip["skip"]), "github": ok}
+
+
 # ---------- jobs ----------
 def load_json(path, default):
     try:
@@ -331,6 +394,7 @@ def daily_job():
                           "budget": c["budget"], "rate": c["rate"], "creator": c["creator"], "joined": True,
                           "bucket": buckets_for(c["name"] + " " + c["creator"]), "new": False})
     joined_urls = {c["url"] for c in campaigns if c["url"]}
+    skip = load_skip()
     new = []
     for c in discover_raw:
         if c["url"] in joined_urls:
@@ -340,6 +404,9 @@ def daily_job():
             continue
         item = {"name": name_of(c["text"]), "url": c["url"], "status": status_of(c["text"]),
                 "budget": budget_of(c["text"]), "joined": False, "bucket": b, "new": c["url"] not in seen}
+        item["skipped"] = is_skipped(item, skip)
+        if item["skipped"]:
+            item["new"] = False
         campaigns.append(item)
         if item["new"] and item["status"] == "live":
             new.append(item)
@@ -509,6 +576,22 @@ class H(BaseHTTPRequestHandler):
                 body = json.loads(self.rfile.read(n) or b"{}")
             except Exception:
                 body = {}
+        if u.path == "/skip":
+            if self.command != "POST":
+                return self._send(405, {"error": "use POST"})
+            q = (body.get("campaign") or qs.get("campaign", [""])[0]).strip()
+            if not q:
+                return self._send(400, {"error": "give campaign name or url"})
+            if not LOCK.acquire(blocking=False):
+                return self._send(409, {"error": "busy", "job": LAST.get("job")})
+            try:
+                res = skip_add(q)
+                log("skip", json.dumps(res))
+                return self._send(200, res)
+            except Exception as e:
+                return self._send(500, {"error": str(e)})
+            finally:
+                LOCK.release()
         if u.path == "/status":
             return self._send(200, load_json(STATE_DIR / "last-job.json", LAST))
         if u.path in ("/daily", "/brief", "/debug"):
