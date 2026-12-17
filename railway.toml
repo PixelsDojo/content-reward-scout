@@ -3,7 +3,8 @@ builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
 
 [deploy]
-# Run a few times a day. Adjust as needed. Free plan may sleep; Hobby is more reliable for cron.
-cronSchedule = "0 6,12,18 * * *"
+# No cron: the service is an on-demand web app that sleeps when idle.
+# The daily scan is triggered by .github/workflows/daily.yml (03:00 UTC = 05:00 SAST).
 startCommand = "bash start.sh"
-restartPolicyType = "NEVER"
+restartPolicyType = "ON_FAILURE"
+sleepApplication = true
