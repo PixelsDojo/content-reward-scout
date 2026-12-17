@@ -37,13 +37,13 @@ DISCOVER_URL = os.getenv("DISCOVER_URL", BASE + "/c/discover")
 
 # Tight bucket rules: regexes on word boundaries. "game" alone no longer matches.
 BUCKETS = {
-    "Side Eye Gaming": [r"gaming clips?", r"gameplay", r"game clips?", r"fortnite", r"minecraft", r"roblox",
+    "Side Eye Gaming": [r"\[gaming\]", r"gaming (clipping|campaign)", r"\[steam\]", r"gaming clips?", r"trailer reaction", r"\bgame (trailer|clipping|launch|phase)", r"gameplay", r"game clips?", r"fortnite", r"minecraft", r"roblox",
                         r"call of duty", r"warzone", r"valorant", r"league of legends", r"\bgta\b", r"apex legends",
                         r"counter[- ]strike", r"\bcs2\b", r"rocket league", r"\bfifa\b", r"ea sports fc",
                         r"overwatch", r"genshin", r"pokemon", r"twitch streamer", r"\besports?\b", r"marvel rivals"],
     "Lizzyland": [r"motivation(al)?", r"holistic", r"wellness", r"mindset", r"self[- ]improvement", r"spiritual",
                   r"meditation", r"manifest(ing|ation)?", r"\bbliss\b"],
-    "Toy Box": [r"toy box", r"\btoys?\b", r"\bzuru\b", r"my mini", r"\bmini\b", r"mini brands", r"\bkids\b", r"children"],
+    "Toy Box": [r"toy box", r"\btoys?\b", r"\bzuru\b", r"my mini", r"\bmini\b", r"mini brands", r"\bkids\b", r"children", r"\bdolls?\b"],
     "Boxabl": [r"boxabl"],
     "Kim Constable": [r"kim constable", r"kimconstable"],
 }
@@ -138,7 +138,8 @@ CARDS_JS = r"""
     let el = a, txt = (a.innerText || '').trim();
     for (let i = 0; i < 6 && el.parentElement; i++) {
       const p = el.parentElement;
-      if (p.querySelectorAll('a[href*="/campaigns/"]').length > 1) break;
+      const hs = new Set([...p.querySelectorAll('a[href*="/campaigns/"]')].map(x => x.href.split('?')[0].split('#')[0]));
+      if (hs.size > 1) break;
       el = p; txt = (p.innerText || '').trim();
     }
     out.push({url: href, text: txt.slice(0, 800)});
@@ -196,7 +197,7 @@ def budget_of(text):
     m = re.search(r"\$[\d,.]+\s*[kKmM]?\s*(?:/|of)\s*\$[\d,.]+\s*[kKmM]?", text)
     if m:
         return m.group(0)
-    m = re.search(r"(\$[\d,.]+\s*[kKmM]?)\s*(?:left|remaining)", text, re.I)
+    m = re.search(r"(\$[\d,.]+\s*[kKmM]?)\s*(?:left|remaining|still up for grabs)", text, re.I)
     if m:
         return m.group(0)
     m = re.search(r"(\d{1,3})\s*%\s*(?:paid|used|claimed|spent)", text, re.I)
@@ -217,6 +218,84 @@ def name_of(text):
     return (rest[0] if rest else text[:80])[:120]
 
 
+
+def money(v):
+    v = v.replace(",", "").replace("$", "").strip()
+    mult = 1000 if v[-1:].lower() == "k" else 1_000_000 if v[-1:].lower() == "m" else 1
+    try:
+        return float(v.rstrip("kKmM")) * mult
+    except ValueError:
+        return None
+
+
+def parse_joined(text):
+    """Split the 'Your Campaigns' page text into cards (each ends with 'View campaign')."""
+    body = text.split("\nChat\n")[0]
+    chunks = body.split("\nView campaign")
+    cards = []
+    for ch in chunks[:-1]:
+        lines = [l.strip() for l in ch.split("\n") if l.strip()]
+        if "·" not in lines:
+            continue
+        i = len(lines) - 1 - lines[::-1].index("·")
+        creator = lines[i - 1] if i >= 1 else ""
+        tag = lines[i - 2] if i >= 2 else ""
+        rest = lines[i + 2:]
+        title = rest[0] if rest else creator
+        nums = rest[1:]
+        used = money(nums[0]) if nums and nums[0].startswith("$") else None
+        total = money(nums[1].lstrip("/")) if len(nums) > 1 and nums[1].startswith("/$") else None
+        rate = next((n for n in nums if "/1k" in n.lower()), "")
+        t = tag.lower()
+        if "pause" in t:
+            status = "paused"
+        elif any(k in t for k in ("ended", "complete", "closed", "expired")):
+            status = "ended"
+        elif used is not None and total and used >= total:
+            status = "ended"
+        else:
+            status = "live"
+        left = ""
+        if used is not None and total:
+            left = "$%s left of $%s" % (format(total - used, ",.0f"), format(total, ",.0f"))
+        cards.append({"name": title[:140], "creator": creator, "tag": tag, "status": status, "budget": left,
+                      "rate": rate.replace("\u2066", "").replace("\u2069", "")})
+    return cards
+
+
+def resolve_urls(page, cards, urlmap):
+    """Joined cards have no links; click 'View campaign' for names not mapped yet (cached in /data/urlmap.json)."""
+    for idx, c in enumerate(cards):
+        if c["name"] in urlmap:
+            continue
+        try:
+            btn = page.get_by_text("View campaign", exact=True).nth(idx)
+            btn.scroll_into_view_if_needed(timeout=5000)
+            btn.click(timeout=5000)
+            page.wait_for_url(re.compile(r"/campaigns/[0-9a-f-]{20,}"), timeout=15000)
+            urlmap[c["name"]] = page.url.split("?")[0]
+            page.go_back(wait_until="domcontentloaded")
+            page.get_by_text("View campaign", exact=True).first.wait_for(timeout=20000)
+            page.wait_for_timeout(800)
+        except Exception as e:
+            log("could not resolve url for", c["name"], str(e)[:120])
+    return urlmap
+
+
+def gdoc_text(url):
+    """Public Google Docs guidelines -> plain text (often where the hidden rules live)."""
+    m = re.search(r"docs\.google\.com/document/d/([\w-]+)", url)
+    if not m:
+        return None
+    try:
+        r = requests.get(f"https://docs.google.com/document/d/{m.group(1)}/export?format=txt", timeout=30)
+        if r.ok and "text/plain" in r.headers.get("content-type", ""):
+            return r.text.strip()[:20000]
+    except Exception:
+        pass
+    return None
+
+
 # ---------- jobs ----------
 def load_json(path, default):
     try:
@@ -234,19 +313,21 @@ def daily_job():
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         goto(page, JOINED_URL)
         logged_out = looks_logged_out(page)
-        scroll_all(page, 3)
-        joined_raw = page.evaluate(CARDS_JS)
+        scroll_all(page, 4)
+        joined_cards = parse_joined(page.inner_text("body"))
+        urlmap = resolve_urls(page, joined_cards, load_json(STATE_DIR / "urlmap.json", {}))
+        (STATE_DIR / "urlmap.json").write_text(json.dumps(urlmap, indent=2))
         goto(page, DISCOVER_URL)
         scroll_all(page, 8)
         discover_raw = page.evaluate(CARDS_JS)
         ctx.close()
 
-    joined_urls = {c["url"] for c in joined_raw}
     campaigns = []
-    for c in joined_raw:
-        campaigns.append({"name": name_of(c["text"]), "url": c["url"], "status": status_of(c["text"]),
-                          "budget": budget_of(c["text"]), "joined": True, "bucket": buckets_for(c["text"]),
-                          "new": False})
+    for c in joined_cards:
+        campaigns.append({"name": c["name"], "url": urlmap.get(c["name"], ""), "status": c["status"],
+                          "budget": c["budget"], "rate": c["rate"], "creator": c["creator"], "joined": True,
+                          "bucket": buckets_for(c["name"] + " " + c["creator"]), "new": False})
+    joined_urls = {c["url"] for c in campaigns if c["url"]}
     new = []
     for c in discover_raw:
         if c["url"] in joined_urls:
@@ -266,7 +347,7 @@ def daily_job():
     seen |= {c["url"] for c in discover_raw}
     (STATE_DIR / "seen.json").write_text(json.dumps(sorted(seen)))
 
-    out = {"scanned_at": started, "logged_in": not logged_out, "joined_count": len(joined_raw),
+    out = {"scanned_at": started, "logged_in": not logged_out, "joined_count": len(joined_cards),
            "discover_count": len(discover_raw), "campaigns": campaigns}
     (STATE_DIR / "today.json").write_text(json.dumps(out, indent=2))
     gh_put("data/today.json", json.dumps(out, indent=2), f"scout: daily {started}")
@@ -283,7 +364,9 @@ def daily_job():
     if logged_out:
         msg.append(":warning: Not logged in. The saved login has expired; Lizzy needs to sign in again.")
     msg.append(f"\n**New ({len(new)})**")
-    msg += [line(c) for c in new] or ["- none"]
+    msg += [line(c) for c in new[:15]] or ["- none"]
+    if len(new) > 15:
+        msg.append(f"- +{len(new) - 15} more in data/today.json")
     msg.append(f"\n**Paused / ended ({len(paused)})**")
     msg += [line(c) + f" [{c['status']}]" for c in paused] or ["- none"]
     msg.append(f"\n**Still live ({len(live)})**")
@@ -321,7 +404,7 @@ def brief_job(query):
         logged_out = looks_logged_out(page)
         title = page.title()
         # open any tabs/sections that hide the brief or rules
-        for label in ("Brief", "Rules", "Requirements", "Details", "Assets", "Resources", "Read more", "Show more"):
+        for label in ("Show more", "Read more"):
             try:
                 el = page.get_by_text(label, exact=True).first
                 if el.count() and el.is_visible():
@@ -335,12 +418,19 @@ def brief_job(query):
     if not name or name.startswith("http"):
         name = name_of(text) if not title else title.split("|")[0].strip()
     ext = [(t, h) for t, h in links if "contentrewards.com" not in h and not h.startswith("javascript")]
+    body = text.split("\nTop clippers")[0]
+    if "All campaigns" in body:
+        body = body.split("All campaigns", 1)[1]
+    text = body
+    docs = [(t, gdoc_text(h)) for t, h in ext if "docs.google.com/document" in h]
     slug = slugify(name)
     md = [f"# {name}", "", f"- URL: {url}", f"- Fetched: {now_utc()}", f"- Logged in: {not logged_out}",
           f"- Status: {status_of(text)}", f"- Budget: {budget_of(text) or 'not shown'}", "",
           "## Links on the page (footage, sounds, docs)"]
     md += [f"- {t or 'link'}: {h}" for t, h in dict((h, (t, h)) for t, h in ext).values()] or ["- none found"]
-    md += ["", "## Full page text (brief, rules, payout)", "", text.strip()]
+    md += ["", "## Campaign page (brief, payout, budget)", "", text.strip()]
+    for t, d in docs:
+        md += ["", f"## Doc: {t or 'linked doc'}", "", d or "(could not read: not shared publicly)"]
     path = f"briefs/{slug}.md"
     gh_put(path, "\n".join(md), f"scout: brief {slug}")
     found = False

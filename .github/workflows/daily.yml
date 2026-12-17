@@ -1,0 +1,22 @@
+name: daily-scout
+# Wakes the sleeping Railway scout at 03:00 UTC (05:00 SAST). GitHub may start scheduled runs a few minutes late.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start daily scan
+        env:
+          T: ${{ secrets.SCOUT_TOKEN }}
+          URL: https://scout-production-4a035396.up.railway.app
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $T" "$URL/daily" --max-time 120 || true)
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "202" ] || [ "$code" = "409" ]; then exit 0; fi
+            sleep 30
+          done
+          exit 1
