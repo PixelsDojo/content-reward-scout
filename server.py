@@ -194,8 +194,11 @@ def status_of(text):
 
 def budget_of(text):
     text = re.sub(r"[\s\u2066\u2069]+", " ", text)
-    m = re.search(r"\$[\d,.]+\s*[kKmM]?\s*(?:/|of)\s*\$[\d,.]+\s*[kKmM]?", text)
+    m = re.search(r"\$([\d,.]+\s*[kKmM]?)\s*(?:/|of)\s*\$([\d,.]+\s*[kKmM]?)", text)
     if m:
+        used, total = money(m.group(1)), money(m.group(2))
+        if used is not None and total:
+            return "$%s left of $%s" % (format(total - used, ",.0f"), format(total, ",.0f"))
         return m.group(0)
     m = re.search(r"(\$[\d,.]+\s*[kKmM]?)\s*(?:left|remaining|still up for grabs)", text, re.I)
     if m:
@@ -204,7 +207,7 @@ def budget_of(text):
     return m.group(0) if m else ""
 
 
-JUNK = re.compile(r"^(#\d+|·|\d+\s*(m|h|d|w|mo|y)|[\$\d.,%kKmM /\u2066\u2069]+|live|paused|ended|new|joined|"
+JUNK = re.compile(r"^(#\d+|·|today|yesterday|launched .*|\d+\s*(m|h|d|w|mo|y)( ago)?|[\$\d.,%kKmM /\u2066\u2069]+|live|paused|ended|new|joined|"
                   r"view campaign|pool|.*\bpool|.*/1k( views)?|up to .*)$", re.I)
 
 
