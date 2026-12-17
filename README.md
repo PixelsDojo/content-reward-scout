@@ -30,3 +30,10 @@ Small always-on (or cron) service that stays logged into Content Rewards, scans 
 export DISCORD_WEBHOOK_URL=...
 python scout.py
 ```
+
+## On-demand service (Dec 2026)
+The scout is now a small web service (server.py) with Railway app sleeping on, so it costs almost nothing when idle. No Railway cron.
+- Daily: .github/workflows/daily.yml calls POST /daily at 03:00 UTC (05:00 SAST) -> Discord digest + data/today.json on the `data` branch.
+- Brief: POST /brief with JSON {"campaign": "<name or url>"} -> briefs/<slug>.md on the data branch (page text, links, public Google Docs guidelines); today.json gets a brief path.
+- GET /status shows the last job. All endpoints except /health need the header Authorization: Bearer <SCOUT_TOKEN>.
+- Login expired? Set LOGIN_MODE=1, open the service URL (noVNC, password in VNC_PASSWORD), sign in, then set LOGIN_MODE=0.
