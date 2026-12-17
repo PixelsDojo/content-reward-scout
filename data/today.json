@@ -639,6 +639,16 @@
         "Side Eye Gaming"
       ],
       "new": true
+    },
+    {
+      "name": "Content Rewards",
+      "url": "https://contentrewards.com/c/campaigns/boxabl-official-clipping",
+      "status": "live",
+      "budget": "",
+      "joined": true,
+      "bucket": [],
+      "new": false,
+      "brief": "briefs/content-rewards.md"
     }
   ]
 }
