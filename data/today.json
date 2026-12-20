@@ -1,15 +1,15 @@
 {
-  "scanned_at": "2026-12-19 08:44 UTC",
+  "scanned_at": "2026-12-20 08:48 UTC",
   "logged_in": true,
-  "joined_count": 29,
-  "discover_count": 124,
+  "joined_count": 27,
+  "discover_count": 120,
   "campaigns": [
     {
       "name": "My Mini Christmas Clipping",
       "url": "https://contentrewards.com/c/campaigns/48d6c182-203f-42b6-9470-cc1a5bfbfba7",
       "status": "live",
-      "budget": "$19,554 left of $20,000",
-      "rate": "$1.75/1K",
+      "budget": "$18,703 left of $20,000",
+      "rate": "$2/1K",
       "creator": "Clip Influence",
       "joined": true,
       "bucket": [
@@ -33,7 +33,7 @@
       "name": "ZURU Christmas Live Clipping",
       "url": "https://contentrewards.com/c/campaigns/91b73693-7d68-48e8-97b0-1b1b60bd0fd1",
       "status": "live",
-      "budget": "$9,687 left of $10,000",
+      "budget": "$9,334 left of $10,000",
       "rate": "$2/1K",
       "creator": "Clip Influence",
       "joined": true,
@@ -46,7 +46,7 @@
       "name": "MINNEE Tiny Doll Clipping",
       "url": "https://contentrewards.com/c/campaigns/50ac0f1f-bac3-49af-a710-787f857f093b",
       "status": "live",
-      "budget": "$14,346 left of $15,000",
+      "budget": "$14,156 left of $15,000",
       "rate": "$2.50/1K",
       "creator": "Clip Influence",
       "joined": true,
@@ -59,7 +59,7 @@
       "name": "Atomic Heart: The CUBE - Trailer Reaction",
       "url": "https://contentrewards.com/c/campaigns/d3f04fab-f89e-4aa4-9f69-83f0a70453aa",
       "status": "live",
-      "budget": "$8,308 left of $20,000",
+      "budget": "$5,776 left of $20,000",
       "rate": "$2/1K",
       "creator": "Clip Farm",
       "joined": true,
@@ -72,7 +72,7 @@
       "name": "Gurudev Podcast Clipping",
       "url": "https://contentrewards.com/c/campaigns/cfdca3fe-26df-4679-bae7-7ed4542a2703",
       "status": "live",
-      "budget": "$7,918 left of $9,600",
+      "budget": "$7,706 left of $9,600",
       "rate": "$1.25/1K",
       "creator": "Clip Farm",
       "joined": true,
@@ -84,7 +84,7 @@
       "name": "Life Origins [STEAM]",
       "url": "https://contentrewards.com/c/campaigns/c7b0737d-2062-473f-ace3-00d7f2d52aca",
       "status": "live",
-      "budget": "$736 left of $3,000",
+      "budget": "$458 left of $3,000",
       "rate": "$1.50/1K",
       "creator": "BloxClips",
       "joined": true,
@@ -97,7 +97,7 @@
       "name": "Marvel Contest of Champions [GAMING]",
       "url": "https://contentrewards.com/c/campaigns/a6a8334d-0430-4f01-bf53-cc6abef7068d",
       "status": "live",
-      "budget": "$2,801 left of $6,000",
+      "budget": "$2,341 left of $6,000",
       "rate": "$2/1K",
       "creator": "BloxClips",
       "joined": true,
@@ -107,21 +107,10 @@
       "new": false
     },
     {
-      "name": "Santa Cruz Medicinals Clipping",
-      "url": "https://contentrewards.com/c/campaigns/9518840f-dcd7-4103-8aac-c4796c9a2e4a",
-      "status": "live",
-      "budget": "$63 left of $13,888",
-      "rate": "$1/1K",
-      "creator": "VitaClips",
-      "joined": true,
-      "bucket": [],
-      "new": false
-    },
-    {
       "name": "Sad Baby X Nook Nooks Clipping",
       "url": "https://contentrewards.com/c/campaigns/b069e7cb-f580-48b5-9a0c-87b9f74678a5",
       "status": "live",
-      "budget": "$13,034 left of $20,000",
+      "budget": "$12,383 left of $20,000",
       "rate": "$1.75/1K",
       "creator": "Clip Influence",
       "joined": true,
@@ -132,7 +121,7 @@
       "name": "Tyr Gameplay Clipping",
       "url": "https://contentrewards.com/c/campaigns/206c3009-e2eb-4e9f-bfc8-9270efdd382c",
       "status": "live",
-      "budget": "$1,839 left of $2,100",
+      "budget": "$1,837 left of $2,100",
       "rate": "$2/1K",
       "creator": "ClipLaunch",
       "joined": true,
@@ -146,7 +135,7 @@
       "name": "Gameful [ROBLOX]",
       "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
       "status": "live",
-      "budget": "$3,922 left of $5,000",
+      "budget": "$3,446 left of $5,000",
       "rate": "$2/1K",
       "creator": "BloxClips",
       "joined": true,
@@ -159,7 +148,7 @@
       "name": "ZURU Girls Christmas \ud83c\udf81 Clipping",
       "url": "https://contentrewards.com/c/campaigns/0c020eb7-9d07-4866-b4ae-9a9dd22d088a",
       "status": "live",
-      "budget": "$2,624 left of $10,000",
+      "budget": "$2,233 left of $10,000",
       "rate": "$2/1K",
       "creator": "Clip Influence",
       "joined": true,
@@ -172,7 +161,7 @@
       "name": "Turning GTA Characters Into Cash",
       "url": "https://contentrewards.com/c/campaigns/749b47da-47bb-4122-8bb3-1b4a60d8f0d5",
       "status": "live",
-      "budget": "$11,802 left of $12,600",
+      "budget": "$11,770 left of $12,600",
       "rate": "$1.50/1K",
       "creator": "Bounty",
       "joined": true,
@@ -185,7 +174,7 @@
       "name": "DJ Tunez - GTA 6 Clipping",
       "url": "https://contentrewards.com/c/campaigns/8a23aeae-4bde-477c-9787-8e7b0ef0f455",
       "status": "live",
-      "budget": "$1,140 left of $4,144",
+      "budget": "$1,136 left of $4,144",
       "rate": "$1/1K",
       "creator": "The Clip Ship",
       "joined": true,
@@ -199,7 +188,7 @@
       "name": "GATTOUZ \u00d7 1WIN",
       "url": "https://contentrewards.com/c/campaigns/0123c725-0bb8-49fc-b60a-5affd894b66d",
       "status": "live",
-      "budget": "$3,877 left of $10,000",
+      "budget": "$3,773 left of $10,000",
       "rate": "$0.25/1K",
       "creator": "Gattouz0 - Clipping",
       "joined": true,
@@ -210,7 +199,7 @@
       "name": "Jason Wojo Clipping | Coach & Mentor | Viral Clips",
       "url": "https://contentrewards.com/c/campaigns/401f9458-d426-47fb-9f8f-83002a162cb5",
       "status": "live",
-      "budget": "$3,548 left of $15,900",
+      "budget": "$2,153 left of $15,900",
       "rate": "$1/1K",
       "creator": "Jason Wojo",
       "joined": true,
@@ -221,7 +210,7 @@
       "name": "Jamieson (ARTIST) Promo",
       "url": "https://contentrewards.com/c/campaigns/54ebc760-2745-422c-a8b5-821069e73c34",
       "status": "live",
-      "budget": "$762 left of $1,000",
+      "budget": "$761 left of $1,000",
       "rate": "$3/1K",
       "creator": "Jamieson",
       "joined": true,
@@ -232,7 +221,7 @@
       "name": "Roblox-style games inside Minecraft",
       "url": "https://contentrewards.com/c/campaigns/d4bfb5dc-93fe-4d08-9b71-4dd1f350421e",
       "status": "live",
-      "budget": "$523 left of $1,000",
+      "budget": "$279 left of $1,000",
       "rate": "$1.50/1K",
       "creator": "Minefort",
       "joined": true,
@@ -245,7 +234,7 @@
       "name": "GTA 6 Music Clipping Campaign",
       "url": "https://contentrewards.com/c/campaigns/40046522-56d9-45ad-9198-faea8eca90c6",
       "status": "live",
-      "budget": "$594 left of $5,001",
+      "budget": "$412 left of $5,001",
       "rate": "$0.50/1K",
       "creator": "Placements",
       "joined": true,
@@ -259,7 +248,7 @@
       "name": "Ordley: Everything I Don't Know | Hopecore/Meme",
       "url": "https://contentrewards.com/c/campaigns/2c1875a7-4ac7-4f73-a263-859c39072628",
       "status": "live",
-      "budget": "$572 left of $1,500",
+      "budget": "$454 left of $1,500",
       "rate": "$1/1K",
       "creator": "Artist Influence",
       "joined": true,
@@ -272,7 +261,7 @@
       "name": "Kim Constable \u00b7 FAN PAGE CLIPPING",
       "url": "https://contentrewards.com/c/campaigns/44ebdcd6-04d3-4f66-8026-5b31b390fd6b",
       "status": "live",
-      "budget": "$4,027 left of $4,500",
+      "budget": "$4,022 left of $4,500",
       "rate": "$2/1K",
       "creator": "creatorXchange",
       "joined": true,
@@ -286,7 +275,7 @@
       "name": "Pokemon Clipping !",
       "url": "https://contentrewards.com/c/campaigns/079cf4a5-9629-4a7a-b4e8-ca33d5b40258",
       "status": "live",
-      "budget": "$114 left of $1,800",
+      "budget": "$2,826 left of $4,600",
       "rate": "$1.50/1K",
       "creator": "Clipperazzi",
       "joined": true,
@@ -299,7 +288,7 @@
       "name": "Alex Trent - Book Riffs (Atomic Habits + Meditations)",
       "url": "https://contentrewards.com/c/campaigns/39d25e56-f342-409f-8705-c15c1a1c1c6d",
       "status": "live",
-      "budget": "$71 left of $1,000",
+      "budget": "$108 left of $1,000",
       "rate": "$2/1K",
       "creator": "Alex Trent",
       "joined": true,
@@ -309,23 +298,10 @@
       "new": false
     },
     {
-      "name": "$5,000 Lauren Hamden GTA 6 Clipping Campaign",
-      "url": "https://contentrewards.com/c/campaigns/dd617572-f0f7-4754-8df5-4c0deb81763a",
-      "status": "live",
-      "budget": "$4,255 left of $5,000",
-      "rate": "$1.50/1K",
-      "creator": "Reach",
-      "joined": true,
-      "bucket": [
-        "Side Eye Gaming"
-      ],
-      "new": false
-    },
-    {
       "name": "Organic Tarzan Clipping",
       "url": "https://contentrewards.com/c/campaigns/8bcf5cc0-7876-41c5-9bdf-8d86b4792b4a",
       "status": "live",
-      "budget": "$604 left of $2,822",
+      "budget": "$591 left of $2,822",
       "rate": "$2/1K",
       "creator": "VitaClips",
       "joined": true,
@@ -336,7 +312,7 @@
       "name": "Boxabl Official Clipping",
       "url": "https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
       "status": "live",
-      "budget": "$90,924 left of $120,066",
+      "budget": "$90,667 left of $120,066",
       "rate": "$1/1K",
       "creator": "Clip Farm",
       "joined": true,
@@ -349,7 +325,7 @@
       "name": "GTA VI \"Vampira\" Music Campaign",
       "url": "https://contentrewards.com/c/campaigns/f46988fb-3c9a-41d8-99b6-04d28f194871",
       "status": "live",
-      "budget": "$245 left of $1,358",
+      "budget": "$242 left of $1,358",
       "rate": "$0.35\u2013$1.50/1K",
       "creator": "Music Promo Clippers",
       "joined": true,
@@ -363,7 +339,7 @@
       "name": "DumbMoneyHunter 's Clipping",
       "url": "https://contentrewards.com/c/campaigns/ed901480-3b3d-4948-bb2f-3271c3bf06d5",
       "status": "live",
-      "budget": "$1,331 left of $4,190",
+      "budget": "$1,328 left of $4,190",
       "rate": "$1.20/1K",
       "creator": "Dumb Money Hunter (Maven)",
       "joined": true,
@@ -371,22 +347,10 @@
       "new": false
     },
     {
-      "name": "The Weeknd x GTA VI",
-      "url": "https://contentrewards.com/c/campaigns/4f3b245f-6ee2-4e78-99db-7392a95e6654",
-      "status": "live",
-      "budget": "$2,300 left of $3,800",
-      "joined": false,
-      "bucket": [
-        "Side Eye Gaming"
-      ],
-      "new": false,
-      "skipped": false
-    },
-    {
       "name": "$2,300 'My Only Vice' GTA VI Sound Campaign",
       "url": "https://contentrewards.com/c/campaigns/f934ff1c-63e3-41db-9afb-9373c06e1940",
       "status": "live",
-      "budget": "$2,270 left of $2,300",
+      "budget": "$2,269 left of $2,300",
       "joined": false,
       "bucket": [
         "Side Eye Gaming"
@@ -407,10 +371,10 @@
       "skipped": false
     },
     {
-      "name": "AURIX232 - GTA 6 | Game Clips, Real-Life GTA, Flex",
-      "url": "https://contentrewards.com/c/campaigns/24403a47-29ff-47a3-b632-18951391529b",
+      "name": "The Weeknd x GTA VI",
+      "url": "https://contentrewards.com/c/campaigns/4f3b245f-6ee2-4e78-99db-7392a95e6654",
       "status": "live",
-      "budget": "$1,072 left of $1,300",
+      "budget": "$1,100 left of $3,800",
       "joined": false,
       "bucket": [
         "Side Eye Gaming"
@@ -422,7 +386,7 @@
       "name": "Swizztech - Vodka Only (Club Mix) | GTA VI, Party",
       "url": "https://contentrewards.com/c/campaigns/d5db90ee-b239-4e2f-8b01-ea432d25a563",
       "status": "live",
-      "budget": "$1,099 left of $1,100",
+      "budget": "$1,098 left of $1,100",
       "joined": false,
       "bucket": [
         "Side Eye Gaming"
@@ -433,18 +397,6 @@
     {
       "name": "'Game Over' GTA VI Rollout",
       "url": "https://contentrewards.com/c/campaigns/40562c73-8031-45a7-9c82-566b98c5f65f",
-      "status": "live",
-      "budget": "$1,000 left of $1,000",
-      "joined": false,
-      "bucket": [
-        "Side Eye Gaming"
-      ],
-      "new": false,
-      "skipped": false
-    },
-    {
-      "name": "Deki Alem - Pretty Toes | GTA VI, 90s Film, Sports",
-      "url": "https://contentrewards.com/c/campaigns/f061f805-1542-4c11-830b-99c3444acc93",
       "status": "live",
       "budget": "$1,000 left of $1,000",
       "joined": false,
@@ -491,6 +443,18 @@
       "skipped": false
     },
     {
+      "name": "AURIX232 - GTA 6 | Game Clips, Real-Life GTA, Flex",
+      "url": "https://contentrewards.com/c/campaigns/24403a47-29ff-47a3-b632-18951391529b",
+      "status": "live",
+      "budget": "$987 left of $1,300",
+      "joined": false,
+      "bucket": [
+        "Side Eye Gaming"
+      ],
+      "new": false,
+      "skipped": false
+    },
+    {
       "name": "YOGEV - SABAKU | GTA 6, Cars & Anime Edits",
       "url": "https://contentrewards.com/c/campaigns/d2232e7a-1764-416e-9b25-d7c7e7308cee",
       "status": "live",
@@ -515,34 +479,10 @@
       "skipped": false
     },
     {
-      "name": "TYGA - Birky | Audio only GTA VI Campaign",
-      "url": "https://contentrewards.com/c/campaigns/0cd62f5d-961c-4b70-bf27-c4e34817ce5d",
-      "status": "live",
-      "budget": "$916 left of $1,000",
-      "joined": false,
-      "bucket": [
-        "Side Eye Gaming"
-      ],
-      "new": false,
-      "skipped": false
-    },
-    {
       "name": "Sammer - No Te Alcanzan (GTA VI)",
       "url": "https://contentrewards.com/c/campaigns/2081abab-d266-400f-bb3d-a1a39c50fd05",
       "status": "live",
-      "budget": "$867 left of $1,000",
-      "joined": false,
-      "bucket": [
-        "Side Eye Gaming"
-      ],
-      "new": false,
-      "skipped": false
-    },
-    {
-      "name": "GTA VI \"Hiatus\" Music Campaign",
-      "url": "https://contentrewards.com/c/campaigns/1741e86d-2283-4386-a652-75b61e6667ab",
-      "status": "live",
-      "budget": "$842 left of $1,000",
+      "budget": "$849 left of $1,000",
       "joined": false,
       "bucket": [
         "Side Eye Gaming"
@@ -563,6 +503,18 @@
       "skipped": false
     },
     {
+      "name": "GTA VI \"Hiatus\" Music Campaign",
+      "url": "https://contentrewards.com/c/campaigns/1741e86d-2283-4386-a652-75b61e6667ab",
+      "status": "live",
+      "budget": "$799 left of $1,000",
+      "joined": false,
+      "bucket": [
+        "Side Eye Gaming"
+      ],
+      "new": false,
+      "skipped": false
+    },
+    {
       "name": "GTA VI \"Spilled\" Music Campaign",
       "url": "https://contentrewards.com/c/campaigns/944ec730-523c-4f8d-a4c6-34428f447b38",
       "status": "live",
@@ -575,10 +527,10 @@
       "skipped": false
     },
     {
-      "name": "Benco - Seelenfrieden | Boxing, Lyric, Family, GTA",
-      "url": "https://contentrewards.com/c/campaigns/06fe24ee-f491-4e81-8a46-203c3e51e27c",
+      "name": "Deki Alem - Pretty Toes | GTA VI, 90s Film, Sports",
+      "url": "https://contentrewards.com/c/campaigns/f061f805-1542-4c11-830b-99c3444acc93",
       "status": "live",
-      "budget": "$763 left of $1,000",
+      "budget": "$777 left of $1,000",
       "joined": false,
       "bucket": [
         "Side Eye Gaming"
@@ -587,10 +539,22 @@
       "skipped": false
     },
     {
-      "name": "GTA VI \"TASTELESS\" Music Campaign",
-      "url": "https://contentrewards.com/c/campaigns/a4e5f27f-ab82-4be5-b8dd-8978eb6db248",
+      "name": "Benco - Seelenfrieden | Boxing, Lyric, Family, GTA",
+      "url": "https://contentrewards.com/c/campaigns/06fe24ee-f491-4e81-8a46-203c3e51e27c",
       "status": "live",
-      "budget": "$303 left of $1,000",
+      "budget": "$758 left of $1,000",
+      "joined": false,
+      "bucket": [
+        "Side Eye Gaming"
+      ],
+      "new": false,
+      "skipped": false
+    },
+    {
+      "name": "TYGA - Birky | Audio only GTA VI Campaign",
+      "url": "https://contentrewards.com/c/campaigns/0cd62f5d-961c-4b70-bf27-c4e34817ce5d",
+      "status": "live",
+      "budget": "$515 left of $1,000",
       "joined": false,
       "bucket": [
         "Side Eye Gaming"
@@ -611,10 +575,22 @@
       "skipped": false
     },
     {
+      "name": "GTA VI \"TASTELESS\" Music Campaign",
+      "url": "https://contentrewards.com/c/campaigns/a4e5f27f-ab82-4be5-b8dd-8978eb6db248",
+      "status": "live",
+      "budget": "$280 left of $1,000",
+      "joined": false,
+      "bucket": [
+        "Side Eye Gaming"
+      ],
+      "new": false,
+      "skipped": false
+    },
+    {
       "name": "GTA VI \"Enough\" Music Campaign",
       "url": "https://contentrewards.com/c/campaigns/b4ba8b77-ec72-41c2-b400-2cee54141cbe",
       "status": "live",
-      "budget": "$192 left of $496",
+      "budget": "$168 left of $496",
       "joined": false,
       "bucket": [
         "Side Eye Gaming"
@@ -635,20 +611,8 @@
       "skipped": true
     },
     {
-      "name": "PC GAMING CLIPS",
-      "url": "https://contentrewards.com/c/campaigns/074f0bb2-d080-4b50-8798-7096afcf55b0",
-      "status": "live",
-      "budget": "$3,257 left of $3,500",
-      "joined": false,
-      "bucket": [
-        "Side Eye Gaming"
-      ],
-      "new": false,
-      "skipped": false
-    },
-    {
       "name": "PC Gaming",
-      "url": "https://contentrewards.com/c/campaigns/da1b48e8-d67c-43ad-8518-93ac6fa936f4",
+      "url": "https://contentrewards.com/c/campaigns/16df4a14-8baf-4898-a8ce-73b250f5bba7",
       "status": "live",
       "budget": "",
       "joined": false,
