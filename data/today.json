@@ -1,14 +1,14 @@
 {
-  "scanned_at": "2026-12-27 09:34 UTC",
+  "scanned_at": "2026-12-28 10:30 UTC",
   "logged_in": true,
-  "joined_count": 21,
-  "discover_count": 96,
+  "joined_count": 19,
+  "discover_count": 185,
   "campaigns": [
     {
       "name": "fomo x ClipFarm (Creator Aura Edits)",
       "url": "https://contentrewards.com/c/campaigns/6dab6e9b-38ef-42b9-90d9-1ef99ea19ced",
       "status": "live",
-      "budget": "$4,181 left of $4,250",
+      "budget": "$4,171 left of $4,250",
       "rate": "$0.50\u2013$2/1K",
       "creator": "Clip Farm",
       "joined": true,
@@ -19,8 +19,8 @@
       "name": "MINNEE Tiny Doll Clipping",
       "url": "https://contentrewards.com/c/campaigns/50ac0f1f-bac3-49af-a710-787f857f093b",
       "status": "live",
-      "budget": "$9,053 left of $15,000",
-      "rate": "$2/1K",
+      "budget": "$7,369 left of $15,000",
+      "rate": "$1.80/1K",
       "creator": "Clip Influence",
       "joined": true,
       "bucket": [
@@ -32,7 +32,7 @@
       "name": "Gurudev Podcast Clipping",
       "url": "https://contentrewards.com/c/campaigns/cfdca3fe-26df-4679-bae7-7ed4542a2703",
       "status": "live",
-      "budget": "$6,097 left of $9,600",
+      "budget": "$6,162 left of $9,600",
       "rate": "$1.25/1K",
       "creator": "Clip Farm",
       "joined": true,
@@ -41,23 +41,10 @@
       "brief": "briefs/gurudev-podcast-clipping.md"
     },
     {
-      "name": "Marvel Contest of Champions [GAMING]",
-      "url": "https://contentrewards.com/c/campaigns/a6a8334d-0430-4f01-bf53-cc6abef7068d",
-      "status": "live",
-      "budget": "$10 left of $6,000",
-      "rate": "$2/1K",
-      "creator": "BloxClips",
-      "joined": true,
-      "bucket": [
-        "Side Eye Gaming"
-      ],
-      "new": false
-    },
-    {
       "name": "Sad Baby X Nook Nooks Clipping",
       "url": "https://contentrewards.com/c/campaigns/b069e7cb-f580-48b5-9a0c-87b9f74678a5",
       "status": "live",
-      "budget": "$6,750 left of $20,000",
+      "budget": "$6,269 left of $20,000",
       "rate": "$1.75/1K",
       "creator": "Clip Influence",
       "joined": true,
@@ -68,7 +55,7 @@
       "name": "Tyr Gameplay Clipping",
       "url": "https://contentrewards.com/c/campaigns/206c3009-e2eb-4e9f-bfc8-9270efdd382c",
       "status": "live",
-      "budget": "$1,813 left of $2,100",
+      "budget": "$1,816 left of $2,100",
       "rate": "$2/1K",
       "creator": "ClipLaunch",
       "joined": true,
@@ -82,7 +69,7 @@
       "name": "Fanvue Clipping Campaign [VIRAL]",
       "url": "https://contentrewards.com/c/campaigns/749b47da-47bb-4122-8bb3-1b4a60d8f0d5",
       "status": "live",
-      "budget": "$11,617 left of $12,600",
+      "budget": "$11,481 left of $12,600",
       "rate": "$1.50/1K",
       "creator": "Bounty",
       "joined": true,
@@ -93,7 +80,7 @@
       "name": "DJ Tunez - GTA 6 Clipping",
       "url": "https://contentrewards.com/c/campaigns/8a23aeae-4bde-477c-9787-8e7b0ef0f455",
       "status": "live",
-      "budget": "$331 left of $4,144",
+      "budget": "$302 left of $4,144",
       "rate": "$1/1K",
       "creator": "The Clip Ship",
       "joined": true,
@@ -115,21 +102,10 @@
       "new": false
     },
     {
-      "name": "Jason Wojo Clipping | Coach & Mentor | Viral Clips",
-      "url": "https://contentrewards.com/c/campaigns/401f9458-d426-47fb-9f8f-83002a162cb5",
-      "status": "live",
-      "budget": "$938 left of $18,400",
-      "rate": "$1/1K",
-      "creator": "Jason Wojo",
-      "joined": true,
-      "bucket": [],
-      "new": false
-    },
-    {
       "name": "Jamieson (ARTIST) Promo",
       "url": "https://contentrewards.com/c/campaigns/54ebc760-2745-422c-a8b5-821069e73c34",
       "status": "live",
-      "budget": "$608 left of $1,000",
+      "budget": "$583 left of $1,000",
       "rate": "$3/1K",
       "creator": "Jamieson",
       "joined": true,
@@ -140,7 +116,7 @@
       "name": "Roblox-style games inside Minecraft",
       "url": "https://contentrewards.com/c/campaigns/d4bfb5dc-93fe-4d08-9b71-4dd1f350421e",
       "status": "live",
-      "budget": "$519 left of $1,000",
+      "budget": "$510 left of $1,000",
       "rate": "$1.50/1K",
       "creator": "Minefort",
       "joined": true,
@@ -153,7 +129,7 @@
       "name": "GTA 6 Music Clipping Campaign",
       "url": "https://contentrewards.com/c/campaigns/40046522-56d9-45ad-9198-faea8eca90c6",
       "status": "live",
-      "budget": "$603 left of $6,551",
+      "budget": "$428 left of $6,551",
       "rate": "$0.50/1K",
       "creator": "Placements",
       "joined": true,
@@ -167,7 +143,7 @@
       "name": "Kim Constable \u00b7 FAN PAGE CLIPPING",
       "url": "https://contentrewards.com/c/campaigns/44ebdcd6-04d3-4f66-8026-5b31b390fd6b",
       "status": "live",
-      "budget": "$3,811 left of $4,500",
+      "budget": "$3,496 left of $4,500",
       "rate": "$2/1K",
       "creator": "creatorXchange",
       "joined": true,
@@ -181,7 +157,7 @@
       "name": "Pokemon Clipping !",
       "url": "https://contentrewards.com/c/campaigns/079cf4a5-9629-4a7a-b4e8-ca33d5b40258",
       "status": "live",
-      "budget": "$2,129 left of $4,600",
+      "budget": "$2,011 left of $4,600",
       "rate": "$1.50/1K",
       "creator": "Clipperazzi",
       "joined": true,
@@ -207,7 +183,7 @@
       "name": "$5,000 Hamden Sisters Clipping Campaign",
       "url": "https://contentrewards.com/c/campaigns/dd617572-f0f7-4754-8df5-4c0deb81763a",
       "status": "live",
-      "budget": "$4,244 left of $5,000",
+      "budget": "$4,243 left of $5,000",
       "rate": "$1.50/1K",
       "creator": "Reach",
       "joined": true,
@@ -218,7 +194,7 @@
       "name": "Organic Tarzan Clipping",
       "url": "https://contentrewards.com/c/campaigns/8bcf5cc0-7876-41c5-9bdf-8d86b4792b4a",
       "status": "live",
-      "budget": "$328 left of $2,822",
+      "budget": "$312 left of $2,822",
       "rate": "$2/1K",
       "creator": "VitaClips",
       "joined": true,
@@ -229,7 +205,7 @@
       "name": "Boxabl Official Clipping",
       "url": "https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
       "status": "live",
-      "budget": "$77,593 left of $110,066",
+      "budget": "$76,897 left of $110,066",
       "rate": "$1/1K",
       "creator": "Clip Farm",
       "joined": true,
@@ -239,16 +215,14 @@
       "new": false
     },
     {
-      "name": "GTA VI \"Vampira\" Music Campaign",
+      "name": "The Citie - Vampira | Audio Only Campaign",
       "url": "https://contentrewards.com/c/campaigns/f46988fb-3c9a-41d8-99b6-04d28f194871",
       "status": "live",
-      "budget": "$164 left of $1,358",
+      "budget": "$88 left of $1,358",
       "rate": "$1\u2013$1.50/1K",
       "creator": "Music Promo Clippers",
       "joined": true,
-      "bucket": [
-        "Side Eye Gaming"
-      ],
+      "bucket": [],
       "new": false,
       "brief": "briefs/gta-vi-vampira-music-campaign.md"
     },
@@ -256,7 +230,7 @@
       "name": "DumbMoneyHunter 's Clipping",
       "url": "https://contentrewards.com/c/campaigns/ed901480-3b3d-4948-bb2f-3271c3bf06d5",
       "status": "live",
-      "budget": "$1,143 left of $4,190",
+      "budget": "$1,148 left of $4,190",
       "rate": "$1.20/1K",
       "creator": "Dumb Money Hunter (Maven)",
       "joined": true,
@@ -264,10 +238,34 @@
       "new": false
     },
     {
+      "name": "ClipHaus",
+      "url": "https://contentrewards.com/c/campaigns/736e22e1-bc63-4ff7-b6d2-679db5414744",
+      "status": "live",
+      "budget": "",
+      "joined": false,
+      "bucket": [
+        "Side Eye Gaming"
+      ],
+      "new": false,
+      "skipped": false
+    },
+    {
+      "name": "Dragon Egg Escape [ROBLOX]",
+      "url": "https://contentrewards.com/c/campaigns/f015d1c1-5375-46f1-83df-70a982e0dc38",
+      "status": "live",
+      "budget": "$930 left of $1,000",
+      "joined": false,
+      "bucket": [
+        "Side Eye Gaming"
+      ],
+      "new": false,
+      "skipped": false
+    },
+    {
       "name": "Makeup Store Simulator by e.l.f",
       "url": "https://contentrewards.com/c/campaigns/60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
       "status": "live",
-      "budget": "$13,200 left of $17,500",
+      "budget": "$12,900 left of $17,500",
       "joined": false,
       "bucket": [
         "Beauty & Health"
@@ -276,8 +274,44 @@
       "skipped": false
     },
     {
-      "name": "Dragon Egg Escape [ROBLOX]",
-      "url": "https://contentrewards.com/c/campaigns/f015d1c1-5375-46f1-83df-70a982e0dc38",
+      "name": "DreamMe [HEALTH]",
+      "url": "https://contentrewards.com/c/campaigns/732d45d6-64cb-4fa9-8cf6-01b0dd481127",
+      "status": "live",
+      "budget": "$1,595 left of $2,500",
+      "joined": false,
+      "bucket": [
+        "Beauty & Health"
+      ],
+      "new": true,
+      "skipped": false
+    },
+    {
+      "name": "Music",
+      "url": "https://contentrewards.com/c/campaigns/3e947a48-1ff4-42b3-a7e6-33539fa36c9b",
+      "status": "live",
+      "budget": "",
+      "joined": false,
+      "bucket": [
+        "Side Eye Gaming"
+      ],
+      "new": false,
+      "skipped": false
+    },
+    {
+      "name": "Bullseye Basketball [FORTNITE MAP]",
+      "url": "https://contentrewards.com/c/campaigns/78767c21-2f19-4025-8ef2-e6feacee42fc",
+      "status": "live",
+      "budget": "$961 left of $1,000",
+      "joined": false,
+      "bucket": [
+        "Side Eye Gaming"
+      ],
+      "new": true,
+      "skipped": false
+    },
+    {
+      "name": "Tesana Gaming Clips",
+      "url": "https://contentrewards.com/c/campaigns/c6d78679-30b0-4c8b-ae19-84b4a78f8ca6",
       "status": "live",
       "budget": "$1,000 left of $1,000",
       "joined": false,
@@ -288,13 +322,37 @@
       "skipped": false
     },
     {
-      "name": "Music",
-      "url": "https://contentrewards.com/c/campaigns/72400b5a-845f-4120-8ddb-fa0ebd675f4e",
+      "name": "Sammer - No Te Alcanzan (GTA VI)",
+      "url": "https://contentrewards.com/c/campaigns/2081abab-d266-400f-bb3d-a1a39c50fd05",
       "status": "live",
-      "budget": "",
+      "budget": "$797 left of $1,000",
       "joined": false,
       "bucket": [
         "Side Eye Gaming"
+      ],
+      "new": false,
+      "skipped": false
+    },
+    {
+      "name": "Tickblaze LIVE | Trading Content Clipping",
+      "url": "https://contentrewards.com/c/campaigns/814004f2-5673-43b0-8ea4-d917ca3726c1",
+      "status": "live",
+      "budget": "$357 left of $1,000",
+      "joined": false,
+      "bucket": [
+        "Trading"
+      ],
+      "new": true,
+      "skipped": false
+    },
+    {
+      "name": "Sacha SLIDESHOWS [HEALTH]",
+      "url": "https://contentrewards.com/c/campaigns/078aa88a-713d-4170-ba30-8c1e157a1cf0",
+      "status": "live",
+      "budget": "$600 left of $3,600",
+      "joined": false,
+      "bucket": [
+        "Beauty & Health"
       ],
       "new": false,
       "skipped": false
